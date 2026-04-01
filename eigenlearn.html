@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Aplikasi Pembelajaran Eigenvalue & Eigenfunction | Fisika Kuantum Interaktif</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Tahoma', Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+            color: #f1f5f9;
+        }
+
+        .navbar {
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(12px);
+            padding: 0.9rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border-bottom: 2px solid #38bdf8;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38bdf8, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 40px;
+            background: rgba(255,255,255,0.08);
+            color: #e2e8f0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn:hover {
+            background: #38bdf8;
+            color: #0f172a;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(105deg, #38bdf8, #7c3aed);
+            color: white;
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 28px;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.5);
+            border: 1px solid rgba(56,189,248,0.2);
+            margin-bottom: 28px;
+        }
+
+        .card-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(115deg, #f1f5f9, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 3px solid #38bdf8;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero {
+            background: linear-gradient(125deg, #0f172ad9, #1e293bd9);
+            border-radius: 2rem;
+            padding: 3rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #38bdf8, #e879f9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: #1e293b;
+            padding: 1.6rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            border-left: 5px solid #38bdf8;
+            transition: all 0.25s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            background: #2d3a4e;
+            border-left-color: #e879f9;
+        }
+
+        .feature-icon {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+        }
+
+        .canvas-wrapper {
+            background: #0a0f1c;
+            border-radius: 1.5rem;
+            padding: 1rem;
+            margin: 20px 0;
+        }
+
+        canvas {
+            width: 100%;
+            height: auto;
+            background: #0b1120;
+            border-radius: 1rem;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .control-panel {
+            background: rgba(15, 25, 45, 0.9);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin: 20px 0;
+            border: 1px solid #38bdf8;
+        }
+
+        .slider-group {
+            margin: 1rem 0;
+            background: rgba(255,255,255,0.05);
+            padding: 1rem;
+            border-radius: 1rem;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input[type=range] {
+            width: 100%;
+            height: 5px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #38bdf8, #c084fc);
+            -webkit-appearance: none;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid #38bdf8;
+            cursor: pointer;
+        }
+
+        .quantum-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .quantum-btn {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 60px;
+            background: #1e293b;
+            color: #cbd5e1;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quantum-btn.active {
+            background: linear-gradient(115deg, #38bdf8, #7c3aed);
+            color: white;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-box {
+            background: #0f172f;
+            padding: 1rem;
+            border-radius: 1rem;
+            text-align: center;
+            border-left: 5px solid #38bdf8;
+        }
+
+        .info-box .value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #38bdf8;
+        }
+
+        .derivation-box {
+            background: #0f172f;
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            font-family: 'Courier New', monospace;
+            line-height: 1.8;
+        }
+
+        .formula {
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 1rem;
+            background: #00000040;
+            border-radius: 1rem;
+            margin: 1rem 0;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-card {
+            background: #1e293b;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid #38bdf855;
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #38bdf8, #7c3aed);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+        }
+
+        .quiz-container {
+            background: #0f172f;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+        }
+
+        .quiz-question {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-option {
+            background: #1e293b;
+            padding: 12px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #334155;
+        }
+
+        .quiz-option:hover {
+            background: #2d3a55;
+            border-color: #38bdf8;
+        }
+
+        .quiz-option.selected {
+            background: #38bdf8;
+            color: #0f172a;
+            font-weight: bold;
+        }
+
+        .quiz-option.correct {
+            background: #10b981;
+            border-color: #10b981;
+            color: white;
+        }
+
+        .quiz-option.wrong {
+            background: #ef4444;
+            border-color: #ef4444;
+            color: white;
+        }
+
+        button {
+            background: #38bdf8;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: #0f172a;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #7c3aed;
+            color: white;
+        }
+
+        .node-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #facc15;
+            margin-right: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            background: #0f172a80;
+            border-radius: 1.5rem;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 1.8rem; }
+            .card-title { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">⚛️ EigenLearn | Quantum Visual</div>
+            <div class="nav-menu">
+                <button class="nav-btn active" data-page="beranda">🏠 Beranda</button>
+                <button class="nav-btn" data-page="konsep">📚 Konsep & Turunan</button>
+                <button class="nav-btn" data-page="simulasi">🎮 Simulasi</button>
+                <button class="nav-btn" data-page="perhitungan">🧮 Matriks</button>
+                <button class="nav-btn" data-page="visualisasi">📊 Visual</button>
+                <button class="nav-btn" data-page="kuis">❓ Kuis</button>
+                <button class="nav-btn" data-page="kelompok">👥 Kelompok</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <!-- BERANDA -->
+        <div id="beranda" class="page active">
+            <div class="hero">
+                <h1>Eigenvalue & Eigenfunction</h1>
+                <p>Simulasi kuantum interaktif • Partikel dalam Kotak 1D (Infinite Potential Well)</p>
+            </div>
+            <div class="card">
+                <div class="card-title">🎯 Tujuan Pembelajaran</div>
+                <ul style="line-height: 2; margin-left: 1.5rem;">
+                    <li>✅ Memahami eigenvalue sebagai tingkat energi diskrit: <strong>Eₙ = n²h²/(8mL²)</strong></li>
+                    <li>✅ Memahami eigenfunction: <strong>ψₙ(x) = √(2/L) sin(nπx/L)</strong></li>
+                    <li>✅ Memahami hubungan eigenvalue dan eigenfunction melalui persamaan Schrödinger</li>
+                    <li>✅ Visualisasi probabilitas |ψ|² dan node kuantum (ψ = 0)</li>
+                    <li>✅ Menghitung energi dan fungsi gelombang untuk berbagai bilangan kuantum n</li>
+                </ul>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card" data-nav="konsep"><div class="feature-icon">📘</div><h3>Konsep & Turunan</h3><p>Persamaan Schrödinger & derivasi rumus</p></div>
+                <div class="feature-card" data-nav="simulasi"><div class="feature-icon">🎛️</div><h3>Simulasi Interaktif</h3><p>Visualisasi ψₙ(x) dan |ψ|²</p></div>
+                <div class="feature-card" data-nav="perhitungan"><div class="feature-icon">🧮</div><h3>Diagonalisasi Matriks</h3><p>Hamiltonian & eigenvalue numerik</p></div>
+                <div class="feature-card" data-nav="kuis"><div class="feature-icon">🏆</div><h3>Kuis Pemahaman</h3><p>Uji pengetahuan Anda</p></div>
+            </div>
+        </div>
+
+        <!-- KONSEP & TURUNAN RUMUS -->
+        <div id="konsep" class="page">
+            <div class="card">
+                <div class="card-title">📚 PERSAMAAN SCHRÖDINGER & TURUNAN RUMUS</div>
+                
+                <div class="derivation-box">
+                    <h3 style="color: #38bdf8; margin-bottom: 1rem;">🔬 Persamaan Schrödinger Tak Bergantung Waktu (1D)</h3>
+                    <div class="formula">
+                        <strong>Ĥ ψ(x) = E ψ(x)</strong><br>
+                        <span style="font-size: 0.9rem;">dengan Ĥ = -ħ²/2m · d²/dx² + V(x)</span>
+                    </div>
+                    
+                    <h3 style="color: #38bdf8; margin-top: 1.5rem; margin-bottom: 1rem;">📦 Partikel dalam Kotak (Sumur Potensial Tak Hingga)</h3>
+                    <p>Potensial V(x) didefinisikan sebagai:</p>
+                    <div class="formula">
+                        V(x) = 0 &nbsp;&nbsp;untuk&nbsp; 0 < x < L<br>
+                        V(x) = ∞ &nbsp;&nbsp;untuk&nbsp; x ≤ 0 &nbsp;atau&nbsp; x ≥ L
+                    </div>
+                    
+                    <h3 style="color: #38bdf8; margin-top: 1.5rem;">📐 Turunan Persamaan di Dalam Kotak (0 < x < L)</h3>
+                    <p>Karena V(x) = 0, persamaan Schrödinger menjadi:</p>
+                    <div class="formula">
+                        -ħ²/2m · d²ψ/dx² = E ψ<br>
+                        d²ψ/dx² + (2mE/ħ²) ψ = 0
+                    </div>
+                    <p>Misalkan <strong>k² = 2mE/ħ²</strong>, maka:</p>
+                    <div class="formula">
+                        d²ψ/dx² + k² ψ = 0
+                    </div>
+                    <p>Solusi umum: <strong>ψ(x) = A sin(kx) + B cos(kx)</strong></p>
+                    
+                    <h3 style="color: #38bdf8; margin-top: 1.5rem;">🎯 Penerapan Syarat Batas</h3>
+                    <p>Syarat batas: ψ(0) = 0 dan ψ(L) = 0 (karena partikel tidak bisa berada di luar kotak)</p>
+                    <p>• ψ(0) = 0 → A·0 + B·1 = 0 → <strong>B = 0</strong></p>
+                    <p>• ψ(L) = 0 → A sin(kL) = 0 → sin(kL) = 0 → <strong>kL = nπ</strong>, dengan n = 1, 2, 3, ...</p>
+                    <p>Sehingga: <strong>kₙ = nπ/L</strong></p>
+                    
+                    <h3 style="color: #38bdf8; margin-top: 1.5rem;">⚡ Eigenvalue (Energi Kuantisasi)</h3>
+                    <p>Dari k² = 2mE/ħ² dan k = nπ/L:</p>
+                    <div class="formula">
+                        <strong>Eₙ = n²π²ħ²/(2mL²)</strong>
+                    </div>
+                    <p>Karena ħ = h/(2π), maka:</p>
+                    <div class="formula">
+                        <strong>Eₙ = n²h²/(8mL²)</strong> &nbsp;&nbsp;&nbsp;(Rumus Final)
+                    </div>
+                    <p><em>Keterangan:</em> h = konstanta Planck, m = massa partikel, L = lebar sumur, n = bilangan kuantum</p>
+                    
+                    <h3 style="color: #38bdf8; margin-top: 1.5rem;">📈 Eigenfunction (Fungsi Gelombang)</h3>
+                    <p>ψₙ(x) = A sin(nπx/L). Menentukan A melalui normalisasi:</p>
+                    <div class="formula">
+                        ∫₀ˡ |ψₙ(x)|² dx = 1 → A² ∫₀ˡ sin²(nπx/L) dx = 1 → A² · (L/2) = 1 → A = √(2/L)
+                    </div>
+                    <div class="formula">
+                        <strong>ψₙ(x) = √(2/L) sin(nπx/L)</strong>
+                    </div>
+                    
+                    <h3 style="color: #38bdf8; margin-top: 1.5rem;">🎨 Probabilitas dan Node</h3>
+                    <p>• <strong>Rapat probabilitas:</strong> Pₙ(x) = |ψₙ(x)|² = (2/L) sin²(nπx/L)</p>
+                    <p>• <strong>Node (titik simpul):</strong> ψₙ(x) = 0 → sin(nπx/L) = 0 → x = mL/n, dengan m = 0, 1, 2, ..., n</p>
+                    <p>Jumlah node di dalam kotak (0 < x < L): <strong>n - 1</strong></p>
+                    
+                    <h3 style="color: #38bdf8; margin-top: 1.5rem;">🔍 Ortogonalitas dan Kelengkapan</h3>
+                    <p>Fungsi eigen bersifat ortogonal:</p>
+                    <div class="formula">
+                        ∫₀ˡ ψₘ*(x) ψₙ(x) dx = δₘₙ
+                    </div>
+                    <p>δₘₙ = 1 jika m = n, dan 0 jika m ≠ n</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIMULASI (DIPERBAIKI) -->
+        <div id="simulasi" class="page">
+            <div class="card">
+                <div class="card-title">🎮 SIMULASI EIGENFUNCTION & PROBABILITAS</div>
+                <div class="canvas-wrapper">
+                    <canvas id="simCanvas" width="800" height="450" style="width:100%; height:auto; max-width:800px; margin:0 auto; display:block;"></canvas>
+                    <div style="display:flex; justify-content:center; gap:24px; margin-top:10px; flex-wrap:wrap;">
+                        <span style="color:#f97316;">🔴 ψₙ(x) - Fungsi Gelombang</span>
+                        <span style="color:#2dd4bf;">🟢 |ψₙ|² - Probabilitas</span>
+                        <span style="color:#facc15;">🟡 Node (ψ=0)</span>
+                        <span style="color:#ffffff;">⬜ Dinding Potensial</span>
+                    </div>
+                </div>
+                <div class="control-panel">
+                    <h4>🔢 Bilangan Kuantum (n)</h4>
+                    <div class="quantum-buttons" id="quantumButtonsSim">
+                        <button class="quantum-btn active" data-n="1">n = 1 (Ground State)</button>
+                        <button class="quantum-btn" data-n="2">n = 2</button>
+                        <button class="quantum-btn" data-n="3">n = 3</button>
+                        <button class="quantum-btn" data-n="4">n = 4</button>
+                        <button class="quantum-btn" data-n="5">n = 5</button>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-label">
+                            <span>📏 Lebar Sumur (L) [nm]</span>
+                            <span id="simWellValue">1.00</span>
+                        </div>
+                        <input type="range" id="simWellSlider" min="0.5" max="2.5" value="1.0" step="0.01">
+                    </div>
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <div>Eigenvalue Eₙ</div>
+                            <div class="value" id="simEigenVal">0.000</div>
+                            <div style="font-size:0.7rem;">× (h²/8m)</div>
+                        </div>
+                        <div class="info-box">
+                            <div>Jumlah Node</div>
+                            <div class="value" id="simNodeCount">0</div>
+                        </div>
+                        <div class="info-box">
+                            <div>Normalisasi ∫|ψ|²</div>
+                            <div class="value" id="simNormVal">1.000</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="background: #0f172f; padding: 1rem; border-radius: 1rem; margin-top: 1rem;">
+                    <p><strong>📌 Informasi:</strong> Energi diskrit Eₙ ∝ n²/L². Node terjadi di posisi x = L/n, 2L/n, ..., (n-1)L/n.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PERHITUNGAN MATRIKS -->
+        <div id="perhitungan" class="page">
+            <div class="card">
+                <div class="card-title">🧮 MATRIKS HAMILTONIAN & DIAGONALISASI</div>
+                <div class="control-panel">
+                    <label>Ukuran Basis (N): 
+                        <input type="number" id="basisSize" min="2" max="8" value="4" style="width:80px; background:#1e293b; color:white; border-radius:8px; padding:5px;">
+                    </label>
+                    <button onclick="computeMatrix()" style="margin-left:12px;">Diagonalisasi</button>
+                </div>
+                <div class="matrix-container">
+                    <h4>📊 Matriks Hamiltonian Hᵢⱼ (Basis Partikel dalam Kotak)</h4>
+                    <div id="matrixDisplay" style="overflow-x: auto;"></div>
+                    <p style="margin-top: 10px; font-size: 0.85rem;">Matriks diagonal: Hᵢⱼ = (i²π²ħ²/2mL²) δᵢⱼ</p>
+                </div>
+                <div class="matrix-container">
+                    <h4>📈 Eigenvalues (Energi Terukur)</h4>
+                    <div id="eigenvaluesDisplay"></div>
+                    <p style="margin-top: 10px; font-size: 0.85rem;">Eₙ = n² × (h²/8mL²) — Energi berbanding lurus dengan n²</p>
+                </div>
+                <div class="derivation-box">
+                    <h4>🔬 Turunan Matriks Hamiltonian</h4>
+                    <p>Untuk partikel dalam kotak, fungsi basis: φₙ(x) = √(2/L) sin(nπx/L)</p>
+                    <p>Elemen matriks Hamiltonian: Hₘₙ = ∫₀ˡ φₘ*(x) Ĥ φₙ(x) dx</p>
+                    <p>Karena Ĥ φₙ = Eₙ φₙ, maka Hₘₙ = Eₙ δₘₙ, sehingga matriks bersifat diagonal.</p>
+                    <p>Eₙ = n²π²ħ²/(2mL²) = n²h²/(8mL²)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISUALISASI PERBANDINGAN -->
+        <div id="visualisasi" class="page">
+            <div class="card">
+                <div class="card-title">📊 PERBANDINGAN FUNGSI GELOMBANG & ENERGI LEVEL</div>
+                <canvas id="compareCanvas" width="650" height="300" style="width:100%; max-width:650px; background:#0b1120; border-radius:1rem;"></canvas>
+                <div class="quantum-buttons" style="margin-top:15px;">
+                    <button class="quantum-btn" data-compare="1">n = 1</button>
+                    <button class="quantum-btn" data-compare="2">n = 2</button>
+                    <button class="quantum-btn" data-compare="3">n = 3</button>
+                    <button class="quantum-btn" data-compare="4">n = 4</button>
+                    <button class="quantum-btn" data-compare="5">n = 5</button>
+                </div>
+                
+                <h4 style="margin-top: 28px;">📈 Hubungan Eₙ ∝ n² (Spektrum Energi)</h4>
+                <canvas id="energyCanvas" width="650" height="200" style="width:100%; background:#0b1120; border-radius:1rem;"></canvas>
+                
+                <div class="derivation-box" style="margin-top: 1.5rem;">
+                    <h4>📐 Perbandingan Energi Relatif</h4>
+                    <p>E₁ : E₂ : E₃ : E₄ = 1² : 2² : 3² : 4² = 1 : 4 : 9 : 16</p>
+                    <p>Semakin besar n, semakin besar energi dan semakin banyak node yang muncul.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- KUIS -->
+        <div id="kuis" class="page">
+            <div class="card">
+                <div class="card-title">❓ KUIS INTERAKTIF</div>
+                <div class="quiz-container">
+                    <div class="quiz-question" id="quizQuestion"></div>
+                    <div class="quiz-options" id="quizOptionsList"></div>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <button id="checkAnswerBtn">✅ Periksa Jawaban</button>
+                        <button id="nextQuizBtn">⏩ Pertanyaan Berikutnya</button>
+                    </div>
+                    <div id="quizFeedback" style="margin-top:18px; font-weight:bold;"></div>
+                    <div class="quiz-score" id="quizScoreDisplay" style="margin-top: 10px; font-size: 1.1rem;">Skor: 0/5</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KELOMPOK -->
+        <div id="kelompok" class="page">
+            <div class="card">
+                <div class="card-title">👥 TIM PENGEMBANG</div>
+                <div class="team-grid">
+                    <div class="team-card"><div class="team-avatar">👩‍🔬</div><h3>Ici Sry Ulina Simbolon</h3><p>Fisika & Analisis Kuantum</p></div>
+                    <div class="team-card"><div class="team-avatar">🧪</div><h3>Ronna Vivi Lina Manalu</h3><p>Simulasi & Visualisasi</p></div>
+                    <div class="team-card"><div class="team-avatar">📐</div><h3>Ribka Putri O. Lbn Raja</h3><p>Algoritma & Komputasi</p></div>
+                    <div class="team-card"><div class="team-avatar">⚛️</div><h3>Juliana Gloria</h3><p>Desain UI & Kuis</p></div>
+                </div>
+                <div style="text-align:center; margin-top:2rem; padding:1.5rem; background:linear-gradient(135deg,#1e293b,#0f172a); border-radius:1.5rem;">
+                    <p>📧 Kontak: icisrysimbolon@gmail.com | Program Studi Fisika - Universitas Negeri Medan</p>
+                    <p>© 2026 - Simulasi Eigenvalue/Eigenfunction Interaktif | Partikel dalam Kotak 1D</p>
+                </div>
+            </div>
+        </div>
+        <footer>⚛️ Aplikasi Pembelajaran: eigenvalue & eigenfunction | Berdasarkan Persamaan Schrödinger</footer>
+    </div>
+
+    <script>
+        // Konstanta fisika (dalam satuan relatif)
+        const h2_8m = 1.0; // h²/(8m) dalam satuan skala
+        
+        // ======================= NAVIGASI =======================
+        function changePage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            if(pageId === 'simulasi') setTimeout(() => drawWaveSim(), 100);
+            if(pageId === 'perhitungan') computeMatrix();
+            if(pageId === 'visualisasi') { drawComparison(1); drawEnergyGraph(); }
+            if(pageId === 'kuis') initQuiz();
+        }
+        
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                let page = btn.getAttribute('data-page');
+                changePage(page);
+                btn.classList.add('active');
+            });
+        });
+        
+        document.querySelectorAll('.feature-card[data-nav]').forEach(card => {
+            card.addEventListener('click', () => changePage(card.getAttribute('data-nav')));
+        });
+        
+        // ======================= SIMULASI YANG DIPERBAIKI =======================
+        let simCanvas, simCtx, simN = 1, simL = 1.0;
+        
+        function getPsi(x, n, L) {
+            // Fungsi gelombang yang benar dengan domain x dari 0 sampai L
+            if (x < 0 || x > L) return 0;
+            return Math.sqrt(2 / L) * Math.sin(n * Math.PI * x / L);
+        }
+        
+        function getProb(x, n, L) {
+            let psi = getPsi(x, n, L);
+            return psi * psi;
+        }
+        
+        function updateSimDisplayAndDraw() {
+            let energy = simN * simN * h2_8m / (simL * simL);
+            document.getElementById('simEigenVal').innerText = energy.toFixed(4);
+            document.getElementById('simNodeCount').innerText = simN - 1;
+            
+            // Hitung normalisasi numerik
+            let sum = 0;
+            for(let i = 0; i <= 1000; i++) {
+                let x = (i / 1000) * simL;
+                sum += getProb(x, simN, simL) * (simL / 1000);
+            }
+            document.getElementById('simNormVal').innerText = sum.toFixed(4);
+            drawWaveSim();
+        }
+        
+        function drawWaveSim() {
+            if(!simCtx) {
+                simCanvas = document.getElementById('simCanvas');
+                if(simCanvas) simCtx = simCanvas.getContext('2d');
+                else return;
+            }
+            
+            const w = simCanvas.width, h = simCanvas.height;
+            simCtx.clearRect(0, 0, w, h);
+            simCtx.fillStyle = '#0b1120';
+            simCtx.fillRect(0, 0, w, h);
+            
+            const left = 70, right = w - 70;
+            const rangeX = right - left;
+            const midY = h / 2;
+            
+            // Gambar dinding potensial
+            simCtx.strokeStyle = '#38bdf8';
+            simCtx.lineWidth = 3;
+            simCtx.beginPath();
+            simCtx.moveTo(left, 20);
+            simCtx.lineTo(left, h - 20);
+            simCtx.stroke();
+            simCtx.beginPath();
+            simCtx.moveTo(right, 20);
+            simCtx.lineTo(right, h - 20);
+            simCtx.stroke();
+            
+            // Garis sumbu x
+            simCtx.beginPath();
+            simCtx.moveTo(left, midY);
+            simCtx.lineTo(right, midY);
+            simCtx.strokeStyle = '#475569';
+            simCtx.stroke();
+            
+            // Hitung nilai maksimum untuk scaling
+            let maxPsi = 0;
+            let maxProb = 0;
+            for(let i = 0; i <= 500; i++) {
+                let x = (i / 500) * simL;
+                let psi = getPsi(x, simN, simL);
+                let prob = psi * psi;
+                maxPsi = Math.max(maxPsi, Math.abs(psi));
+                maxProb = Math.max(maxProb, prob);
+            }
+            
+            const psiScale = (h/2 - 50) / (maxPsi + 0.05);
+            const probScale = (h/2 - 50) / (maxProb + 0.05);
+            
+            // Gambar probabilitas |ψ|²
+            simCtx.fillStyle = 'rgba(45, 212, 191, 0.35)';
+            simCtx.beginPath();
+            simCtx.moveTo(left, midY);
+            for(let i = 0; i <= 500; i++) {
+                let x = (i / 500) * simL;
+                let prob = getProb(x, simN, simL);
+                let canvasX = left + (x / simL) * rangeX;
+                let probY = midY - prob * probScale;
+                simCtx.lineTo(canvasX, probY);
+            }
+            simCtx.lineTo(right, midY);
+            simCtx.fill();
+            
+            // Gambar fungsi gelombang ψ
+            simCtx.beginPath();
+            simCtx.strokeStyle = '#f97316';
+            simCtx.lineWidth = 2.5;
+            for(let i = 0; i <= 500; i++) {
+                let x = (i / 500) * simL;
+                let psi = getPsi(x, simN, simL);
+                let canvasX = left + (x / simL) * rangeX;
+                let psiY = midY - psi * psiScale;
+                if(i === 0) simCtx.moveTo(canvasX, psiY);
+                else simCtx.lineTo(canvasX, psiY);
+            }
+            simCtx.stroke();
+            
+            // Gambar node (titik simpul) - hanya di dalam kotak (0 < x < L)
+            simCtx.fillStyle = '#facc15';
+            for(let k = 1; k < simN; k++) {
+                let xNode = (k * simL) / simN;
+                let canvasX = left + (xNode / simL) * rangeX;
+                simCtx.beginPath();
+                simCtx.arc(canvasX, midY, 6, 0, 2 * Math.PI);
+                simCtx.fill();
+                // Tambahkan label node
+                simCtx.fillStyle = '#facc15';
+                simCtx.font = '10px monospace';
+                simCtx.fillText(`node`, canvasX - 15, midY - 8);
+                simCtx.fillStyle = '#facc15';
+            }
+            
+            // Label batas
+            simCtx.fillStyle = '#94a3b8';
+            simCtx.font = '12px monospace';
+            simCtx.fillText('x = 0', left - 25, midY);
+            simCtx.fillText(`x = L = ${simL.toFixed(2)} nm`, right + 5, midY);
+        }
+        
+        document.getElementById('simWellSlider')?.addEventListener('input', (e) => {
+            simL = parseFloat(e.target.value);
+            document.getElementById('simWellValue').innerText = simL.toFixed(2);
+            updateSimDisplayAndDraw();
+        });
+        
+        document.querySelectorAll('#quantumButtonsSim .quantum-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                simN = parseInt(btn.getAttribute('data-n'));
+                document.querySelectorAll('#quantumButtonsSim .quantum-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                updateSimDisplayAndDraw();
+            });
+        });
+        
+        // ==================== PERHITUNGAN MATRIKS ====================
+        function computeMatrix() {
+            let N = parseInt(document.getElementById('basisSize').value);
+            let html = '<div style="display:flex; flex-direction:column; gap:4px;">';
+            for(let i = 0; i < N; i++) {
+                html += '<div class="matrix-row" style="display:flex; justify-content:center; gap:4px;">';
+                for(let j = 0; j < N; j++) {
+                    let val = (i === j) ? (i+1)*(i+1) : 0;
+                    let cls = (i === j) ? 'highlight' : '';
+                    html += `<div class="matrix-cell" style="width:60px; height:45px; background:#1e293b; border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:600; ${i===j ? 'background:#38bdf8; color:#0f172a;' : 'color:#a5f3fc;'}">${val}</div>`;
+                }
+                html += '</div>';
+            }
+            html += '</div>';
+            document.getElementById('matrixDisplay').innerHTML = html;
+            
+            let eigenHtml = '<div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">';
+            for(let i = 0; i < N; i++) {
+                eigenHtml += `<div style="background:#38bdf8; padding:8px 20px; border-radius:40px; color:#0f172a; font-weight:bold;">E<sub>${i+1}</sub> = ${(i+1)*(i+1)} × (h²/8mL²)</div>`;
+            }
+            eigenHtml += '</div>';
+            document.getElementById('eigenvaluesDisplay').innerHTML = eigenHtml;
+        }
+        
+        // ==================== VISUALISASI ====================
+        let compareCanvas = document.getElementById('compareCanvas');
+        let compareCtx = compareCanvas?.getContext('2d');
+        
+        function drawComparison(n) {
+            if(!compareCtx) return;
+            const w = compareCanvas.width, h = compareCanvas.height;
+            compareCtx.clearRect(0, 0, w, h);
+            compareCtx.fillStyle = '#0b1120';
+            compareCtx.fillRect(0, 0, w, h);
+            
+            let left = 60, right = w - 60, rangeX = right - left, midY = h/2;
+            
+            // Gambar dinding
+            compareCtx.strokeStyle = '#38bdf8';
+            compareCtx.lineWidth = 2;
+            compareCtx.beginPath();
+            compareCtx.moveTo(left, 20);
+            compareCtx.lineTo(left, h-20);
+            compareCtx.stroke();
+            compareCtx.beginPath();
+            compareCtx.moveTo(right, 20);
+            compareCtx.lineTo(right, h-20);
+            compareCtx.stroke();
+            
+            compareCtx.beginPath();
+            compareCtx.moveTo(left, midY);
+            compareCtx.lineTo(right, midY);
+            compareCtx.strokeStyle = '#475569';
+            compareCtx.stroke();
+            
+            // Fungsi gelombang dengan L = 1 untuk perbandingan
+            let maxPsi = 0;
+            let psiVals = [];
+            for(let i = 0; i <= 300; i++) {
+                let x = i / 300;
+                let psi = Math.sqrt(2) * Math.sin(n * Math.PI * x);
+                psiVals.push(psi);
+                maxPsi = Math.max(maxPsi, Math.abs(psi));
+            }
+            let scale = (h/2 - 40) / (maxPsi + 0.05);
+            
+            compareCtx.beginPath();
+            compareCtx.strokeStyle = '#f97316';
+            compareCtx.lineWidth = 2.5;
+            for(let i = 0; i <= 300; i++) {
+                let canvasX = left + (i/300) * rangeX;
+                let psiY = midY - psiVals[i] * scale;
+                if(i === 0) compareCtx.moveTo(canvasX, psiY);
+                else compareCtx.lineTo(canvasX, psiY);
+            }
+            compareCtx.stroke();
+            
+            compareCtx.fillStyle = '#facc15';
+            for(let k = 1; k < n; k++) {
+                let xNode = k / n;
+                let canvasX = left + xNode * rangeX;
+                compareCtx.beginPath();
+                compareCtx.arc(canvasX, midY, 5, 0, 2 * Math.PI);
+                compareCtx.fill();
+            }
+            
+            compareCtx.fillStyle = '#e2e8f0';
+            compareCtx.font = 'bold 14px monospace';
+            compareCtx.fillText(`ψₙ(x) untuk n = ${n}`, w/2 - 80, 30);
+        }
+        
+        document.querySelectorAll('#visualisasi .quantum-btn').forEach(btn => {
+            btn.addEventListener('click', () => drawComparison(parseInt(btn.getAttribute('data-compare'))));
+        });
+        
+        function drawEnergyGraph() {
+            let eCanvas = document.getElementById('energyCanvas');
+            let ctx = eCanvas?.getContext('2d');
+            if(!ctx) return;
+            ctx.clearRect(0, 0, eCanvas.width, eCanvas.height);
+            ctx.fillStyle = '#0b1120';
+            ctx.fillRect(0, 0, eCanvas.width, eCanvas.height);
+            
+            for(let n = 1; n <= 5; n++) {
+                let x = 60 + (n-1) * 100;
+                let barH = n * n * 12;
+                ctx.fillStyle = `rgba(56, 189, 248, ${0.6 + n * 0.07})`;
+                ctx.fillRect(x, eCanvas.height - 50 - barH, 45, barH);
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = 'bold 12px monospace';
+                ctx.fillText(`E${n}=${n*n}`, x + 8, eCanvas.height - 55 - barH);
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '10px monospace';
+                ctx.fillText(`n=${n}`, x + 15, eCanvas.height - 35);
+            }
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '12px monospace';
+            ctx.fillText('Energi (Eₙ ∝ n²)', eCanvas.width/2 - 80, 25);
+        }
+        
+        // ==================== KUIS ====================
+        const quizData = [
+            {q: "Apa rumus eigenvalue (energi) untuk partikel dalam kotak 1D?", opts: ["Eₙ = n²h²/(8mL²)", "Eₙ = nh²/(8mL²)", "Eₙ = n²h²/(2mL²)", "Eₙ = n²π²ħ²/(mL²)"], correct: 0},
+            {q: "Berapa jumlah node untuk n = 4 pada partikel dalam kotak?", opts: ["2", "3", "4", "5"], correct: 1},
+            {q: "Bentuk eigenfunction yang benar untuk partikel dalam kotak adalah:", opts: ["ψₙ(x) = √(2/L) sin(nπx/L)", "ψₙ(x) = √(2/L) cos(nπx/L)", "ψₙ(x) = √(2/L) e^(ikx)", "ψₙ(x) = √(2/L) xⁿ"], correct: 0},
+            {q: "Jika lebar sumur (L) diperbesar menjadi 2 kali lipat, energi ground state (n=1) akan:", opts: ["Menjadi 1/4 kali", "Menjadi 1/2 kali", "Menjadi 2 kali", "Tetap sama"], correct: 0},
+            {q: "Apa interpretasi fisika dari |ψₙ(x)|²?", opts: ["Rapat probabilitas menemukan partikel di posisi x", "Energi kinetik partikel", "Momentum partikel", "Fungsi gelombang"], correct: 0}
+        ];
+        
+        let quizIdx = 0, quizScore = 0, selectedQuiz = -1;
+        
+        function initQuiz() {
+            quizIdx = 0;
+            quizScore = 0;
+            selectedQuiz = -1;
+            renderQuizQuestion();
+            updateQuizScore();
+        }
+        
+        function renderQuizQuestion() {
+            let qobj = quizData[quizIdx];
+            document.getElementById('quizQuestion').innerHTML = qobj.q;
+            let optsHtml = '';
+            qobj.opts.forEach((opt, i) => {
+                optsHtml += `<div class="quiz-option" data-optidx="${i}">${opt}</div>`;
+            });
+            document.getElementById('quizOptionsList').innerHTML = optsHtml;
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.addEventListener('click', (e) => {
+                    document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+                    opt.classList.add('selected');
+                    selectedQuiz = parseInt(opt.getAttribute('data-optidx'));
+                });
+            });
+            document.getElementById('quizFeedback').innerHTML = '';
+        }
+        
+        function checkQuiz() {
+            if(selectedQuiz === -1) {
+                document.getElementById('quizFeedback').innerHTML = '⚠️ Pilih jawaban terlebih dahulu!';
+                return;
+            }
+            let correct = quizData[quizIdx].correct;
+            let optionsDiv = document.querySelectorAll('.quiz-option');
+            optionsDiv.forEach((opt, idx) => {
+                if(idx === correct) opt.classList.add('correct');
+                if(idx === selectedQuiz && idx !== correct) opt.classList.add('wrong');
+            });
+            if(selectedQuiz === correct) {
+                quizScore++;
+                document.getElementById('quizFeedback').innerHTML = '✅ Benar! +1 poin';
+            } else {
+                document.getElementById('quizFeedback').innerHTML = `❌ Salah. Jawaban benar: ${quizData[quizIdx].opts[correct]}`;
+            }
+            updateQuizScore();
+        }
+        
+        function nextQuiz() {
+            if(quizIdx + 1 < quizData.length) {
+                quizIdx++;
+                selectedQuiz = -1;
+                renderQuizQuestion();
+            } else {
+                document.getElementById('quizFeedback').innerHTML = `🎉 Kuis selesai! Skor akhir: ${quizScore}/${quizData.length}`;
+            }
+        }
+        
+        function updateQuizScore() {
+            document.getElementById('quizScoreDisplay').innerText = `Skor: ${quizScore}/${quizData.length}`;
+        }
+        
+        document.getElementById('checkAnswerBtn')?.addEventListener('click', checkQuiz);
+        document.getElementById('nextQuizBtn')?.addEventListener('click', nextQuiz);
+        
+        // Inisialisasi
+        window.onload = () => {
+            changePage('beranda');
+            computeMatrix();
+            drawEnergyGraph();
+            drawComparison(1);
+            initQuiz();
+            setTimeout(() => {
+                simCanvas = document.getElementById('simCanvas');
+                if(simCanvas) {
+                    simCtx = simCanvas.getContext('2d');
+                    updateSimDisplayAndDraw();
+                }
+            }, 100);
+        };
+    </script>
+</body>
+</html>
